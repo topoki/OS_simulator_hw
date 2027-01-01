@@ -1,13 +1,16 @@
 # OS_simulator
 # 作業系統互動式模擬器
 
+## 專案展示網址
+https://你的GitHub帳號.github.io/你的Repository名稱/
+
 ## 一、專案介紹
 
 本專案是一個以HTML、CSS、JavaScript開發的作業系統互動式模擬器，主要目的是透過網頁操作將作業系統課程中較抽象的概念轉換成視覺化的模擬過程。
 包含三個主要單元，分別為 CPU Scheduling（CPU 排程）、Process Synchronization（行程同步）以及 Page Replacement（頁面置換）。
 使用者可以自行輸入測試資料，選擇不同演算法，並透過逐步執行的方式觀察每個步驟的變化，進一步理解各種演算法的運作原理與差異。
 
-## 二、使用技術
+### 使用技術
 
 - HTML：建立網頁結構。
 - CSS：設計網頁介面與視覺效果。
@@ -16,7 +19,7 @@
 - GitHub Pages：部署網頁模擬器。
 - Live Server： 實時觀察網頁狀態
 
-## 三、專案功能
+## 二、專案功能
 
 ### Task 1：CPU Scheduling（CPU 排程）
 
@@ -62,35 +65,7 @@
 - 計算Hit Rate與Fault Rate。
 - 比較FIFO與LRU的執行結果。
 
-
-## 四、專案資料夾架構
-
-```text
-Operating-System-Simulator/
-│
-├── index.html
-├── README.md
-│
-├── css/
-│   └── style.css
-│
-├── task1/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
-├── task2/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
-└── task3/
-    ├── index.html
-    ├── style.css
-    └── script.js
-```
-
-## 五、操作說明
+## 三、操作說明
 
 ### 1. 開啟專案
 
@@ -124,7 +99,7 @@ Operating-System-Simulator/
 7. 按下比較 FIFO 與 LRU，觀察兩種演算法的效能差異。
 
 
-## 六、測試紀錄與結果
+## 四、測試紀錄與結果
 
 本專案針對三個模擬器進行測試，透過不同輸入資料確認各項演算法與互動功能是否能正常運作。
 
@@ -239,3 +214,30 @@ Operating-System-Simulator/
 透過以上測試，可以確認三個模擬器皆能根據使用者輸入執行對應的演算法，並正確顯示執行過程與統計結果。
 
 不同演算法在不同測試資料下可能產生不同結果，因此透過互動式模擬，可以更清楚地理解各演算法的特性與差異。
+
+
+## 七、AI 使用說明
+
+### 使用工具
+
+- AI 工具：ChatGPT
+- 開發工具：Visual Studio Code
+- 程式語言：HTML、CSS、JavaScript
+
+### AI 協助內容
+
+本專案在開發過程中使用 ChatGPT 作為學習與程式開發的輔助工具，主要協助以下項目：
+
+1. 協助規劃網頁架構與 HTML、CSS、JavaScript 的程式設計。
+3. 協助實作 FCFS、SJF、RR、FIFO 與 LRU 等演算法。
+4. 協助設計逐步執行功能及統計結果的顯示方式。
+5. 協助檢查程式錯誤、分析測試結果與改善使用者介面。
+
+
+## 八、參考資料
+
+1. 作業系統課程教材與課堂講義。
+2. MDN Web Docs：https://developer.mozilla.org/
+3. JavaScript Guide：https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide
+4. GitHub Docs：https://docs.github.com/
+5. ChatGPT：https://chatgpt.com/
