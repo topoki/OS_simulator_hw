@@ -99,7 +99,7 @@ https://topoki.github.io/OS_simulator_hw/
 7. 按下比較 FIFO 與 LRU，觀察兩種演算法的效能差異。
 
 ## 四、創意設計
-在Page Replacement裡加上了介紹
+在各個功能裡加上了介紹
 
 ## 五、測試紀錄與結果
 
