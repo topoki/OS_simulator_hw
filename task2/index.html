@@ -21,6 +21,96 @@
             <p>行程同步與互斥鎖模擬器</p>
         </header>
 
+
+<!-- ===== 功能介紹 ===== -->
+<section class="intro-section">
+
+    <div class="intro-card">
+        <h2>一、什麼是 Process Synchronization？</h2>
+        <p>
+            行程同步（Process Synchronization）是作業系統中
+            管理多個行程或執行緒共同存取資源的重要機制。
+            當多個 Thread 同時操作同一個共享變數時，
+            如果沒有適當的同步控制，就可能產生資料不一致的問題。
+        </p>
+    </div>
+
+    <div class="intro-card">
+        <h2>二、Race Condition（競爭條件）</h2>
+        <p>
+            當多個 Thread 同時存取或修改共享資料，
+            最終結果可能受到執行順序影響，
+            這種情況稱為競爭條件。
+        </p>
+        <p>
+            例如兩個 Thread 都想將 Counter 加 1，
+            如果執行過程交錯，就可能導致其中一次更新遺失。
+        </p>
+    </div>
+
+    <div class="intro-card">
+        <h2>三、Lost Update（更新遺失）</h2>
+        <p>
+            假設 Counter 初始值為 0，Thread 1 和 Thread 2
+            都執行 Counter + 1。
+        </p>
+
+        <div class="algorithm-info">
+            <p><strong>可能的執行順序：</strong></p>
+            <ol>
+                <li>Thread 1 讀取 Counter，取得 0。</li>
+                <li>Thread 2 讀取 Counter，也取得 0。</li>
+                <li>Thread 1 計算 0 + 1，得到 1。</li>
+                <li>Thread 2 計算 0 + 1，也得到 1。</li>
+                <li>Thread 1 寫入 1。</li>
+                <li>Thread 2 寫入 1，覆蓋前一次結果。</li>
+            </ol>
+            <p>
+                <strong>最終結果：Counter = 1</strong>
+                <br>
+                原本應該增加兩次，卻只增加了一次。
+            </p>
+        </div>
+    </div>
+
+    <div class="intro-card">
+        <h2>四、Mutex（互斥鎖）</h2>
+        <p>
+            Mutex（互斥鎖）是一種同步機制，
+            用來確保同一時間只有一個 Thread 可以進入
+            受保護的程式區段。
+        </p>
+
+        <div class="algorithm-info">
+            <p><strong>Mutex 的執行流程：</strong></p>
+            <ol>
+                <li>Thread 1 取得 LOCK。</li>
+                <li>Thread 1 讀取並修改 Counter。</li>
+                <li>Thread 1 寫入結果並執行 UNLOCK。</li>
+                <li>Thread 2 取得 LOCK，接著執行相同操作。</li>
+            </ol>
+            <p>
+                <strong>最終結果：Counter = 2</strong>
+                <br>
+                透過互斥鎖，避免兩個 Thread 同時修改共享資料。
+            </p>
+        </div>
+    </div>
+
+    <div class="intro-card">
+        <h2>五、模擬器操作說明</h2>
+        <ul>
+            <li><strong>No Lock：</strong>不使用互斥鎖，觀察更新遺失的情況。</li>
+            <li><strong>Mutex：</strong>使用互斥鎖，讓 Thread 依序存取共享變數。</li>
+            <li><strong>Start：</strong>開始建立模擬流程。</li>
+            <li><strong>Next Step：</strong>逐步執行 Thread 的操作。</li>
+            <li><strong>Reset：</strong>將模擬器恢復到初始狀態。</li>
+        </ul>
+    </div>
+
+</section>
+
+
         <section class="panel">
             <h2>共享變數</h2>
             <div class="counter-display">

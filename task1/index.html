@@ -31,6 +31,97 @@
     </nav>
 
 
+
+<!-- ===== 功能介紹 ===== -->
+<section class="intro-section">
+
+    <div class="intro-header">
+        <span class="section-tag">TASK 01 / INTRODUCTION</span>
+        <h1>CPU 排程模擬器</h1>
+        <p>
+            了解作業系統如何分配 CPU 使用權，
+            並透過不同排程演算法觀察行程的執行順序與效率。
+        </p>
+    </div>
+
+    <!-- 排程功能介紹 -->
+    <div class="intro-card">
+        <h2>一、什麼是 CPU 排程？</h2>
+        <p>
+            CPU 排程（CPU Scheduling）是作業系統的重要功能。
+            當多個行程等待使用 CPU 時，作業系統會透過排程演算法
+            決定行程的執行順序，讓 CPU 資源得到有效利用。
+        </p>
+    </div>
+
+    <!-- 演算法介紹 -->
+    <div class="intro-card">
+        <h2>二、支援的排程演算法</h2>
+
+        <div class="algorithm-info">
+            <h3>FCFS — First Come First Served</h3>
+            <p>
+                先到先服務。按照行程抵達的先後順序執行，
+                先抵達的行程會先取得 CPU。
+            </p>
+        </div>
+
+        <div class="algorithm-info">
+            <h3>SJF — Shortest Job First</h3>
+            <p>
+                最短工作優先。在目前已抵達且等待執行的行程中，
+                優先選擇 Burst Time 最短的行程。
+            </p>
+        </div>
+
+        <div class="algorithm-info">
+            <h3>RR — Round Robin</h3>
+            <p>
+                輪轉排程。每個行程依序取得固定長度的 CPU 時間片
+                （Time Quantum），尚未完成的行程會重新排入等待佇列。
+            </p>
+        </div>
+    </div>
+
+    <!-- 數據介紹 -->
+    <div class="intro-card">
+        <h2>三、模擬結果說明</h2>
+
+        <ul>
+            <li>
+                <strong>Gantt Chart：</strong>
+                顯示各行程實際使用 CPU 的時間順序。
+            </li>
+            <li>
+                <strong>Waiting Time：</strong>
+                行程在等待佇列中等待 CPU 的總時間。
+            </li>
+            <li>
+                <strong>Turnaround Time：</strong>
+                從行程抵達到完成所經過的總時間。
+            </li>
+            <li>
+                <strong>Average Waiting Time：</strong>
+                所有行程等待時間的平均值。
+            </li>
+        </ul>
+    </div>
+
+    <!-- 操作說明 -->
+    <div class="intro-card">
+        <h2>四、操作步驟</h2>
+        <ol>
+            <li>輸入行程的 Arrival Time 和 Burst Time。</li>
+            <li>點擊新增行程，建立要模擬的行程資料。</li>
+            <li>選擇 FCFS、SJF 或 RR 排程演算法。</li>
+            <li>若選擇 RR，可以調整 Time Quantum。</li>
+            <li>點擊執行模擬，觀察甘特圖與統計結果。</li>
+        </ol>
+    </div>
+
+</section>
+
+
     <!-- ===== 主要內容 ===== -->
     <main class="main-container">
 

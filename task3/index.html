@@ -23,6 +23,129 @@
             <p>頁面置換演算法模擬器</p>
         </header>
 
+
+<!-- ===== 功能介紹 ===== -->
+<section class="intro-section">
+
+    <div class="intro-card">
+        <h2>一、什麼是 Page Replacement？</h2>
+        <p>
+            頁面置換（Page Replacement）是作業系統虛擬記憶體管理的重要機制。
+            當程式需要的頁面不在實體記憶體中，而且目前沒有空閒的
+            Frame 可以使用時，作業系統就必須選擇一個頁面移出記憶體，
+            讓新的頁面進入。
+        </p>
+    </div>
+
+    <div class="intro-card">
+        <h2>二、重要名詞介紹</h2>
+
+        <div class="algorithm-info">
+            <h3>Reference String（參考字串）</h3>
+            <p>
+                程式存取頁面的順序，例如：
+                1, 2, 3, 1, 4, 2。
+            </p>
+        </div>
+
+        <div class="algorithm-info">
+            <h3>Frame（頁框）</h3>
+            <p>
+                實體記憶體中可以存放頁面的空間。
+                Frame 數量決定同時能容納多少個頁面。
+            </p>
+        </div>
+
+        <div class="algorithm-info">
+            <h3>Page Hit（頁面命中）</h3>
+            <p>
+                當程式需要的頁面已經存在於 Frame 中，
+                就稱為 Page Hit，不需要載入新頁面。
+            </p>
+        </div>
+
+        <div class="algorithm-info">
+            <h3>Page Fault（頁面錯誤）</h3>
+            <p>
+                當程式需要的頁面不在目前的 Frame 中，
+                就會發生 Page Fault，需要將頁面載入記憶體。
+                如果沒有空間，就必須進行頁面置換。
+            </p>
+        </div>
+    </div>
+
+    <div class="intro-card">
+        <h2>三、支援的頁面置換演算法</h2>
+
+        <div class="algorithm-info">
+            <h3>FIFO — First In First Out</h3>
+            <p>
+                先進先出。當記憶體沒有空間時，
+                優先移除最早進入 Frame 的頁面，
+                不考慮該頁面最近是否曾經被使用。
+            </p>
+        </div>
+
+        <div class="algorithm-info">
+            <h3>LRU — Least Recently Used</h3>
+            <p>
+                最近最少使用。當記憶體沒有空間時，
+                移除最久沒有被使用的頁面，
+                根據頁面最近的使用情況決定置換對象。
+            </p>
+        </div>
+    </div>
+
+    <div class="intro-card">
+        <h2>四、模擬結果說明</h2>
+        <ul>
+            <li>
+                <strong>Current Position：</strong>
+                目前處理到參考字串中的第幾個頁面。
+            </li>
+            <li>
+                <strong>Current Page：</strong>
+                目前正在存取的頁面編號。
+            </li>
+            <li>
+                <strong>Frames：</strong>
+                顯示目前記憶體中存放的頁面。
+            </li>
+            <li>
+                <strong>Page Hits：</strong>
+                頁面命中的總次數。
+            </li>
+            <li>
+                <strong>Page Faults：</strong>
+                頁面錯誤的總次數。
+            </li>
+            <li>
+                <strong>Hit Rate：</strong>
+                頁面命中率，計算方式為 Page Hits ÷ 存取總次數。
+            </li>
+            <li>
+                <strong>Fault Rate：</strong>
+                頁面錯誤率，計算方式為 Page Faults ÷ 存取總次數。
+            </li>
+        </ul>
+    </div>
+
+    <div class="intro-card">
+        <h2>五、操作步驟</h2>
+        <ol>
+            <li>輸入 Reference String，例如 1, 2, 3, 1, 4, 2。</li>
+            <li>設定 Frame 數量。</li>
+            <li>選擇 FIFO 或 LRU 演算法。</li>
+            <li>點擊 Start 開始模擬。</li>
+            <li>點擊 Next Step，逐步觀察頁面載入與置換過程。</li>
+            <li>查看 Page Hit、Page Fault 和命中率等統計結果。</li>
+            <li>使用比較功能，觀察 FIFO 與 LRU 的執行結果差異。</li>
+        </ol>
+    </div>
+
+</section>
+
+
         <!-- 輸入設定 -->
         <section class="panel">
             <h2>模擬設定</h2>

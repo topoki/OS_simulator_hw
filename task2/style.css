@@ -267,3 +267,59 @@ button:disabled {
     }
 
 }
+
+
+/* ===== 功能介紹區塊 ===== */
+
+.intro-section {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.intro-card {
+    background-color: #ffffff;
+    border: 1px solid #e5eee9;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(40, 122, 98, 0.05);
+}
+
+.intro-card h2 {
+    color: #287a62;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.intro-card p,
+.intro-card li {
+    color: #49675a;
+    line-height: 1.9;
+}
+
+.algorithm-info {
+    background-color: #f1faf5;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.algorithm-info ol,
+.intro-card ul {
+    padding-left: 25px;
+}
+
+.algorithm-info li,
+.intro-card li {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .intro-section {
+        margin: 20px 15px;
+    }
+
+    .intro-card {
+        padding: 18px;
+    }
+}
