@@ -98,8 +98,10 @@ https://topoki.github.io/OS_simulator_hw/
 6. 查看 Page Hit、Page Fault、Hit Rate 與 Fault Rate。
 7. 按下比較 FIFO 與 LRU，觀察兩種演算法的效能差異。
 
+## 四、創意設計
+在Page Replacement裡加上了介紹
 
-## 四、測試紀錄與結果
+## 五、測試紀錄與結果
 
 本專案針對三個模擬器進行測試，透過不同輸入資料確認各項演算法與互動功能是否能正常運作。
 
@@ -209,14 +211,7 @@ https://topoki.github.io/OS_simulator_hw/
 
 在此組測試中，兩種演算法都沒有發生 Page Hit，因為需要再次使用的頁面在被使用前已經遭到置換，因此兩者的 Page Fault 數量相同。
 
-### 測試總結
-
-透過以上測試，可以確認三個模擬器皆能根據使用者輸入執行對應的演算法，並正確顯示執行過程與統計結果。
-
-不同演算法在不同測試資料下可能產生不同結果，因此透過互動式模擬，可以更清楚地理解各演算法的特性與差異。
-
-
-## 七、AI 使用說明
+## 六、AI 使用說明
 
 ### 使用工具
 
@@ -234,7 +229,7 @@ https://topoki.github.io/OS_simulator_hw/
 5. 協助檢查程式錯誤、分析測試結果與改善使用者介面。
 
 
-## 八、參考資料
+## 七、參考資料
 
 1. 作業系統課程教材與課堂講義。
 2. MDN Web Docs：https://developer.mozilla.org/
