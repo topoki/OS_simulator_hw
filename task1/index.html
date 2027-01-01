@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CPU Scheduling | OS Lab</title>
+
+    <!-- 引入 CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== 導覽列 ===== -->
+    <nav class="navbar">
+
+        <a href="../index.html" class="logo">
+            OS<span>LAB</span>
+        </a>
+
+        <div class="nav-right">
+            <span class="nav-label">TASK 01</span>
+            <a href="../index.html" class="back-button">
+                ← 返回首頁
+            </a>
+        </div>
+
+    </nav>
+
+
+    <!-- ===== 主要內容 ===== -->
+    <main class="main-container">
+
+        <!-- 頁面標題 -->
+        <section class="page-header">
+
+            <p class="subtitle">OPERATING SYSTEM / TASK 01</p>
+
+            <h1>CPU Scheduling</h1>
+
+            <p class="page-description">
+                CPU 排程模擬器
+                <br>
+                透過不同排程演算法，觀察程序的執行順序與等待時間。
+            </p>
+
+        </section>
+
+
+        <!-- ===== 程序輸入區 ===== -->
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Process Configuration</h2>
+                    <p>設定程序的抵達時間與執行時間</p>
+                </div>
+
+                <span class="section-tag">INPUT</span>
+
+            </div>
+
+
+            <!-- 輸入表單 -->
+            <div class="input-row">
+
+                <div class="input-group">
+
+                    <label for="processId">Process ID</label>
+
+                    <input
+                        type="text"
+                        id="processId"
+                        placeholder="例如 P1"
+                        value="P1"
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="arrivalTime">Arrival Time</label>
+
+                    <input
+                        type="number"
+                        id="arrivalTime"
+                        min="0"
+                        step="1"
+                        value="0"
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="burstTime">Burst Time</label>
+
+                    <input
+                        type="number"
+                        id="burstTime"
+                        min="1"
+                        step="1"
+                        value="5"
+                    >
+
+                </div>
+
+
+                <button id="addProcessBtn" class="primary-button">
+                    + 新增程序
+                </button>
+
+            </div>
+
+
+            <!-- 程序列表 -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="processTable">
+
+                        <!-- JavaScript 動態產生程序資料 -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="table-footer">
+
+                <span id="processCount">
+                    目前共有 0 個程序
+                </span>
+
+                <button id="clearProcessBtn" class="clear-button">
+                    清空全部
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===== 排程設定區 ===== -->
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Scheduling Algorithm</h2>
+                    <p>選擇要執行的 CPU 排程演算法</p>
+                </div>
+
+                <span class="section-tag">SETTING</span>
+
+            </div>
+
+
+            <div class="algorithm-container">
+
+                <label class="algorithm-option">
+
+                    <input
+                        type="radio"
+                        name="algorithm"
+                        value="FCFS"
+                        checked
+                    >
+
+                    <div class="algorithm-card">
+
+                        <h3>FCFS</h3>
+
+                        <p>First Come First Served</p>
+
+                        <span>先到先服務</span>
+
+                    </div>
+
+                </label>
+
+
+                <label class="algorithm-option">
+
+                    <input
+                        type="radio"
+                        name="algorithm"
+                        value="SJF"
+                    >
+
+                    <div class="algorithm-card">
+
+                        <h3>SJF</h3>
+
+                        <p>Shortest Job First</p>
+
+                        <span>最短工作優先（非搶先）</span>
+
+                    </div>
+
+                </label>
+
+
+                <label class="algorithm-option">
+
+                    <input
+                        type="radio"
+                        name="algorithm"
+                        value="RR"
+                    >
+
+                    <div class="algorithm-card">
+
+                        <h3>Round Robin</h3>
+
+                        <p>Time Sharing</p>
+
+                        <span>循環輪替</span>
+
+                    </div>
+
+                </label>
+
+            </div>
+
+
+            <!-- Time Quantum -->
+            <div class="quantum-container" id="quantumContainer">
+
+                <label for="timeQuantum">
+                    Time Quantum
+                </label>
+
+                <input
+                    type="number"
+                    id="timeQuantum"
+                    min="1"
+                    step="1"
+                    value="2"
+                >
+
+                <span>
+                    RR 每次分配給程序的 CPU 時間
+                </span>
+
+            </div>
+
+
+            <button id="runBtn" class="run-button">
+                ▶ 執行排程模擬
+            </button>
+
+        </section>
+
+
+        <!-- ===== Gantt Chart ===== -->
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Gantt Chart</h2>
+                    <p>CPU 執行時間軸</p>
+                </div>
+
+                <span class="section-tag">VISUALIZATION</span>
+
+            </div>
+
+
+            <div id="ganttChart" class="gantt-chart">
+
+                <div class="empty-message">
+                    請先輸入程序並執行排程
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===== 執行結果 ===== -->
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Scheduling Results</h2>
+                    <p>各程序的執行與等待時間</p>
+                </div>
+
+                <span class="section-tag">RESULT</span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th>Completion Time</th>
+                            <th>Turnaround Time</th>
+                            <th>Waiting Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultTable">
+
+                        <!-- JavaScript 動態產生結果 -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- 平均統計 -->
+            <div class="statistics-container">
+
+                <div class="stat-card">
+
+                    <span>Average Waiting Time</span>
+
+                    <h3 id="averageWaitingTime">--</h3>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>Average Turnaround Time</span>
+
+                    <h3 id="averageTurnaroundTime">--</h3>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>Total Execution Time</span>
+
+                    <h3 id="totalExecutionTime">--</h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===== 頁尾 ===== -->
+        <footer>
+
+            <p>OPERATING SYSTEM LAB © 2027</p>
+
+            <p>CPU Scheduling Simulator</p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- 引入 JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Operating System Lab</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- 導覽列 -->
+    <nav class="navbar">
+        <div class="logo">OS<span>LAB</span></div>
+
+        <div class="nav-links">
+            <a href="#home">首頁</a>
+            <a href="#simulators">模擬器</a>
+            <a href="#about">關於專題</a>
+        </div>
+    </nav>
+
+    <!-- 首頁主視覺 -->
+    <header class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="subtitle">
+                OPERATING SYSTEM INTERACTIVE LAB
+            </p>
+
+            <h1>
+                Explore the World of
+                <span>Operating Systems.</span>
+            </h1>
+
+            <p class="description">
+                透過互動式模擬器，探索作業系統的核心原理。
+                從 CPU 排程、程序同步到記憶體管理，
+                讓抽象的理論變得簡單易懂。
+            </p>
+
+            <a href="#simulators" class="main-button">
+                EXPLORE SIMULATORS →
+            </a>
+
+        </div>
+
+        <div class="hero-decoration">
+            <div class="circle circle1"></div>
+            <div class="circle circle2"></div>
+            <div class="circle circle3"></div>
+            <div class="hero-symbol">OS</div>
+        </div>
+
+    </header>
+
+    <!-- 三個模擬器 -->
+    <main id="simulators">
+
+        <section class="section-title">
+            <p>INTERACTIVE SIMULATORS</p>
+            <h2>選擇你的學習主題</h2>
+            <span>SELECT A SIMULATOR TO BEGIN</span>
+        </section>
+
+        <section class="simulator-container">
+
+            <!-- Task 1 -->
+            <article class="simulator-card">
+                <div class="card-number">01 / CPU</div>
+
+                <div class="card-icon">◈</div>
+
+                <h3>CPU Scheduling</h3>
+
+                <h4>CPU 排程模擬器</h4>
+
+                <p>
+                    探索不同 CPU 排程演算法，
+                    觀察程序執行順序與等待時間。
+                </p>
+
+                <a href="task1/index.html" class="card-button">
+                    開始模擬 →
+                </a>
+            </article>
+
+            <!-- Task 2 -->
+            <article class="simulator-card">
+                <div class="card-number">02 / THREAD</div>
+
+                <div class="card-icon">⌘</div>
+
+                <h3>Process Synchronization</h3>
+
+                <h4>程序同步模擬器</h4>
+
+                <p>
+                    觀察多執行緒共享資源時，
+                    如何產生競爭條件與 Lost Update。
+                </p>
+
+                <a href="task2/index.html" class="card-button">
+                    開始模擬 →
+                </a>
+            </article>
+
+            <!-- Task 3 -->
+            <article class="simulator-card">
+                <div class="card-number">03 / MEMORY</div>
+
+                <div class="card-icon">▦</div>
+
+                <h3>Page Replacement</h3>
+
+                <h4>頁面置換模擬器</h4>
+
+                <p>
+                    比較 FIFO 與 LRU 演算法，
+                    了解 Page Hit 和 Page Fault。
+                </p>
+
+                <a href="task3/index.html" class="card-button">
+                    開始模擬 →
+                </a>
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- 關於專題 -->
+    <section class="about" id="about">
+        <p>ABOUT THIS PROJECT</p>
+        <h2>Understand OS Through Interaction.</h2>
+
+        <p>
+            本專題以互動式網頁呈現作業系統的核心概念，
+            讓使用者能自行調整參數、執行模擬，
+            並觀察不同演算法所產生的結果。
+        </p>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <p>OPERATING SYSTEM LAB © 2027</p>
+        <p>Interactive OS Simulator Project</p>
+    </footer>
+
+</body>
+</html>

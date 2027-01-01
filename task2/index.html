@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Synchronization - OS Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../index.html" class="back-button">← 返回首頁</a>
+        <span class="logo">OS Simulator</span>
+    </nav>
+
+    <main class="main-container">
+
+        <header class="page-header">
+            <h1>Process Synchronization</h1>
+            <p>行程同步與互斥鎖模擬器</p>
+        </header>
+
+        <section class="panel">
+            <h2>共享變數</h2>
+            <div class="counter-display">
+                <span>Counter</span>
+                <strong id="counterValue">0</strong>
+            </div>
+        </section>
+
+
+<section class="panel">
+    <h2>執行模式</h2>
+
+    <div class="mode-options">
+
+        <label>
+            <input
+                type="radio"
+                name="mode"
+                value="no-lock"
+                checked
+            >
+            No Lock（無互斥鎖）
+        </label>
+
+        <label>
+            <input
+                type="radio"
+                name="mode"
+                value="mutex"
+            >
+            Mutex Lock（互斥鎖）
+        </label>
+
+    </div>
+
+    <button id="startBtn">開始模擬</button>
+    <button id="resetBtn">重設</button>
+</section>
+
+
+
+<section class="panel">
+    <h2>Thread 執行狀態</h2>
+
+    <div class="thread-container">
+
+        <div class="thread-card">
+            <h3>Thread 1</h3>
+            <p>暫存值：<span id="temp1">-</span></p>
+            <p>狀態：<span id="status1">等待中</span></p>
+        </div>
+
+        <div class="thread-card">
+            <h3>Thread 2</h3>
+            <p>暫存值：<span id="temp2">-</span></p>
+            <p>狀態：<span id="status2">等待中</span></p>
+        </div>
+
+    </div>
+
+    <div class="step-control">
+        <button id="nextStepBtn" disabled>下一步 →</button>
+    </div>
+</section>
+
+
+        <section class="panel">
+            <h2>執行步驟</h2>
+
+            <div id="executionLog">
+                尚未開始模擬。
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <h2>模擬結果</h2>
+            <p id="resultText">等待執行...</p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

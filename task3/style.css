@@ -1,0 +1,387 @@
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", "Noto Sans TC", sans-serif;
+    background: #f4faf7;
+    color: #344b43;
+    line-height: 1.6;
+}
+
+/* =========================
+   導覽列
+========================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background: #ffffff;
+    border-bottom: 1px solid #dceee5;
+    box-shadow: 0 2px 8px rgba(70, 120, 95, 0.05);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #38866b;
+}
+
+.back-button {
+    text-decoration: none;
+    color: #438f73;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    color: #246b50;
+}
+
+/* =========================
+   主內容區
+========================= */
+
+.main-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    color: #367d63;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #78968a;
+    font-size: 16px;
+}
+
+/* =========================
+   區塊卡片
+========================= */
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #dceee5;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(70, 120, 95, 0.05);
+}
+
+.panel h2 {
+    color: #367d63;
+    font-size: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5f1eb;
+}
+
+/* =========================
+   輸入欄位
+========================= */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #527568;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #c9e2d5;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    background: #fbfefc;
+    color: #344b43;
+    transition: 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #65b895;
+    box-shadow: 0 0 0 3px rgba(101, 184, 149, 0.12);
+}
+
+/* =========================
+   按鈕
+========================= */
+
+button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #68b995;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    margin: 5px 5px 5px 0;
+}
+
+button:hover:not(:disabled) {
+    background: #4b9f7a;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    background: #cbdcd3;
+    color: #f8fbf9;
+    cursor: not-allowed;
+}
+
+/* 重設按鈕 */
+
+#resetBtn {
+    background: #a7c9b8;
+}
+
+#resetBtn:hover:not(:disabled) {
+    background: #83b49b;
+}
+
+/* =========================
+   演算法選擇
+========================= */
+
+.algorithm-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.algorithm-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #527568;
+    font-weight: 600;
+}
+
+.algorithm-options input {
+    accent-color: #68b995;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+/* 下一步按鈕 */
+
+.step-control {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 10px;
+}
+
+#nextStepBtn {
+    min-width: 120px;
+}
+
+/* =========================
+   模擬資訊
+========================= */
+
+.simulation-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.simulation-info p {
+    background: #f0f8f3;
+    border: 1px solid #dceee5;
+    border-radius: 8px;
+    padding: 14px;
+    color: #648477;
+    font-size: 14px;
+}
+
+.simulation-info strong {
+    display: block;
+    color: #367d63;
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+/* =========================
+   Frame 顯示
+========================= */
+
+.frame-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 80px;
+    align-items: center;
+    padding: 18px;
+    background: #f5faf7;
+    border: 1px dashed #b8d9c7;
+    border-radius: 10px;
+    color: #78968a;
+}
+
+.frame {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 75px;
+    height: 85px;
+    background: #e5f4eb;
+    border: 2px solid #9acbb0;
+    border-radius: 10px;
+    color: #367d63;
+    font-weight: bold;
+}
+
+.frame span {
+    font-size: 12px;
+    color: #78968a;
+    margin-bottom: 5px;
+}
+
+.frame strong {
+    font-size: 24px;
+}
+
+/* =========================
+   執行紀錄表格
+========================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+thead {
+    background: #e8f5ed;
+    color: #367d63;
+}
+
+th,
+td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #e5f1eb;
+}
+
+th {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td {
+    color: #587568;
+}
+
+/* Hit / Fault 狀態 */
+
+.hit {
+    color: #32875f;
+    font-weight: bold;
+}
+
+.fault {
+    color: #d17b62;
+    font-weight: bold;
+}
+
+/* =========================
+   統計卡片
+========================= */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: #eff8f2;
+    border: 1px solid #dceee5;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-card span {
+    display: block;
+    color: #78968a;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.stat-card strong {
+    color: #367d63;
+    font-size: 28px;
+}
+
+/* =========================
+   手機版 RWD
+========================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .main-container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .page-header h1 {
+        font-size: 26px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .simulation-info {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .algorithm-options {
+        flex-direction: column;
+        gap: 12px;
+    }
+}

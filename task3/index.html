@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Replacement - OS Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav class="navbar">
+        <a href="../index.html" class="back-button">← 返回首頁</a>
+        <span class="logo">OS Simulator</span>
+    </nav>
+
+    <main class="main-container">
+
+        <!-- 頁面標題 -->
+        <header class="page-header">
+            <h1>Page Replacement</h1>
+            <p>頁面置換演算法模擬器</p>
+        </header>
+
+        <!-- 輸入設定 -->
+        <section class="panel">
+            <h2>模擬設定</h2>
+
+            <div class="input-group">
+                <label for="referenceString">
+                    Reference String（頁面參考字串）
+                </label>
+                <input
+                    type="text"
+                    id="referenceString"
+                    placeholder="例如：1, 2, 3, 1, 4, 2"
+                    value="1, 2, 3, 1, 4, 2"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="frameCount">
+                    Frame 數量（頁框數）
+                </label>
+                <input
+                    type="number"
+                    id="frameCount"
+                    min="1"
+                    max="10"
+                    value="3"
+                >
+            </div>
+
+            <button id="startBtn">開始模擬</button>
+            <button id="resetBtn">重設</button>
+        </section>
+
+        <!-- 演算法選擇 -->
+
+<!-- 演算法選擇 -->
+<section class="panel">
+    <h2>選擇演算法</h2>
+
+    <div class="algorithm-options">
+        <label>
+            <input
+                type="radio"
+                name="algorithm"
+                value="FIFO"
+                checked
+            >
+            FIFO（先進先出）
+        </label>
+
+        <label>
+            <input
+                type="radio"
+                name="algorithm"
+                value="LRU"
+            >
+            LRU（最近最少使用）
+        </label>
+    </div>
+
+    <div class="step-control">
+        <button id="nextStepBtn" disabled>
+            下一步 →
+        </button>
+    </div>
+</section>
+
+
+        <!-- 模擬狀態 -->
+        <section class="panel">
+            <h2>模擬執行</h2>
+
+            <div class="simulation-info">
+                <p>
+                    目前執行位置：
+                    <strong id="currentPosition">0 / 0</strong>
+                </p>
+
+                <p>
+                    目前參考頁面：
+                    <strong id="currentPage">-</strong>
+                </p>
+
+                <p>
+                    執行結果：
+                    <strong id="currentResult">等待執行</strong>
+                </p>
+            </div>
+
+            <div id="frameDisplay" class="frame-display">
+                尚未開始模擬。
+            </div>
+
+        </section>
+
+        <!-- 執行紀錄 -->
+        <section class="panel">
+            <h2>執行紀錄</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>步驟</th>
+                            <th>參考頁面</th>
+                            <th>Frame 狀態</th>
+                            <th>結果</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultTable">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 統計結果 -->
+        <section class="panel">
+            <h2>統計結果</h2>
+
+            <div class="statistics">
+                <div class="stat-card">
+                    <span>Page Hit</span>
+                    <strong id="pageHits">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Page Fault</span>
+                    <strong id="pageFaults">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Hit Rate</span>
+                    <strong id="hitRate">0%</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Fault Rate</span>
+                    <strong id="faultRate">0%</strong>
+                </div>
+            </div>
+        </section>
+
+
+<!-- FIFO 與 LRU 比較區塊 -->
+<section class="panel comparison-panel">
+    <h2>FIFO 與 LRU 效能比較</h2>
+    <p>比較兩種頁面置換演算法的執行結果。</p>
+
+    <div class="comparison-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>比較項目</th>
+                    <th>FIFO</th>
+                    <th>LRU</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Page Hit</td>
+                    <td id="compareFIFOHits">-</td>
+                    <td id="compareLRUHits">-</td>
+                </tr>
+
+                <tr>
+                    <td>Page Fault</td>
+                    <td id="compareFIFOFaults">-</td>
+                    <td id="compareLRUFaults">-</td>
+                </tr>
+
+                <tr>
+                    <td>Hit Rate</td>
+                    <td id="compareFIFOHitRate">-</td>
+                    <td id="compareLRUHitRate">-</td>
+                </tr>
+
+                <tr>
+                    <td>Fault Rate</td>
+                    <td id="compareFIFOFaultRate">-</td>
+                    <td id="compareLRUFaultRate">-</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="comparisonResult" class="comparison-result">
+        尚未進行比較。
+    </div>
+
+    <button id="compareBtn" class="primary-btn">
+        比較 FIFO 與 LRU
+    </button>
+</section>
+
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

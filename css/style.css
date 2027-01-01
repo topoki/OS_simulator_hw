@@ -1,0 +1,343 @@
+
+/* ===== 全域設定 ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #F7FAF8;
+    color: #263C35;
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    line-height: 1.6;
+}
+
+/* ===== 導覽列 ===== */
+
+.navbar {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #FFFFFF;
+    border-bottom: 1px solid #E3EEE8;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #263C35;
+}
+
+.logo span {
+    color: #55C7A0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #657B70;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #238B68;
+}
+
+/* ===== Hero 主視覺 ===== */
+
+.hero {
+    min-height: 510px;
+    padding: 90px 10%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            #DDF5E9 0%,
+            #F7FAF8 50%
+        );
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.subtitle {
+    color: #238B68;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #35AE83;
+}
+
+.description {
+    color: #71847A;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    display: inline-block;
+    padding: 13px 25px;
+
+    background: #55C7A0;
+    color: #FFFFFF;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: #238B68;
+    transform: translateY(-3px);
+}
+
+/* ===== 右側裝飾 ===== */
+
+.hero-decoration {
+    width: 260px;
+    height: 260px;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-symbol {
+    font-size: 75px;
+    font-weight: bold;
+    color: #35AE83;
+    text-shadow: 0 0 25px #55C7A055;
+    z-index: 2;
+}
+
+.circle {
+    position: absolute;
+    border: 1px solid #55C7A0;
+    border-radius: 50%;
+}
+
+.circle1 {
+    width: 180px;
+    height: 180px;
+    opacity: 0.7;
+}
+
+.circle2 {
+    width: 230px;
+    height: 230px;
+    opacity: 0.4;
+}
+
+.circle3 {
+    width: 270px;
+    height: 270px;
+    opacity: 0.2;
+}
+
+/* ===== 區塊標題 ===== */
+
+.section-title {
+    text-align: center;
+    padding: 70px 20px 35px;
+}
+
+.section-title p,
+.about > p:first-child {
+    color: #238B68;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.section-title span {
+    font-size: 12px;
+    color: #8A9B92;
+    letter-spacing: 2px;
+}
+
+/* ===== 模擬器卡片 ===== */
+
+.simulator-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+    padding: 20px 8% 90px;
+}
+
+.simulator-card {
+    background: #FFFFFF;
+
+    border: 1px solid #E0EDE5;
+    border-radius: 12px;
+
+    padding: 30px 25px;
+
+    box-shadow: 0 5px 20px #315B4510;
+
+    transition: 0.3s;
+}
+
+.simulator-card:hover {
+    transform: translateY(-8px);
+    border-color: #55C7A0;
+
+    box-shadow: 0 12px 30px #55C7A025;
+}
+
+.card-number {
+    color: #238B68;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.card-icon {
+    font-size: 40px;
+    color: #35AE83;
+    margin: 25px 0;
+}
+
+.simulator-card h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.simulator-card h4 {
+    color: #35AE83;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.simulator-card p {
+    color: #71847A;
+    font-size: 14px;
+    min-height: 75px;
+}
+
+.card-button {
+    display: block;
+    text-align: center;
+
+    margin-top: 20px;
+    padding: 10px;
+
+    border: 1px solid #55C7A0;
+    border-radius: 7px;
+
+    color: #238B68;
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.card-button:hover {
+    background: #55C7A0;
+    color: #FFFFFF;
+}
+
+/* ===== 關於專題 ===== */
+
+.about {
+    padding: 70px 12%;
+    text-align: center;
+    background: #EDF7F1;
+}
+
+.about h2 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.about > p:last-child {
+    max-width: 650px;
+    margin: auto;
+    color: #71847A;
+}
+
+/* ===== Footer ===== */
+
+footer {
+    padding: 25px;
+    text-align: center;
+
+    background: #FFFFFF;
+    border-top: 1px solid #E3EEE8;
+
+    color: #8A9B92;
+    font-size: 12px;
+}
+
+/* ===== RWD 手機版 ===== */
+
+@media (max-width: 850px) {
+
+    .hero {
+        padding: 70px 8%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .simulator-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+}
